@@ -1,16 +1,17 @@
 /** @type {import('next').NextConfig} */
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig = {
   reactStrictMode: true,
-  env:{
-    SITE_KEY: process.env.SITE_KEY
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
-  async rewrites() {
-    return [
-        {
-            source: '/robots.txt',
-            destination: '/api/route'
-        }
-    ];
-  }
-}
-module.exports = nextConfig
+};
+
+module.exports = nextConfig;

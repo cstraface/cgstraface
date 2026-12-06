@@ -1,38 +1,23 @@
 import Head from "next/head";
 import Link from "next/link";
-import Layout from "@/src/layout/Layout";
+import SiteLayout from "@/src/components/SiteLayout";
 
-const NotFound = () => {
+export default function NotFound() {
   return (
-    <Layout>
+    <SiteLayout>
       <Head>
         <title>Page Not Found — Brick Enterprises LLC</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
       </Head>
-      <div style={{
-        width: "100%",
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "#e9f9ff",
-        padding: "60px 20px",
-      }}>
-        <div className="tm_content" style={{ textAlign: "center" }}>
-          <div className="swiss_tm_title" style={{ marginBottom: 24 }}>
-            <span>- 404</span>
-            <h3>Page not found.</h3>
-          </div>
-          <p style={{ marginBottom: 40, maxWidth: 400, margin: "0 auto 40px" }}>
-            The page you&rsquo;re looking for doesn&rsquo;t exist or has been moved.
-          </p>
-          <div className="swiss_tm_button" data-position="center">
-            <Link href="/">Back to Home</Link>
-          </div>
+      <section className="section not-found">
+        <div className="container">
+          <p className="eyebrow">404</p>
+          <h1 className="page-title">Page not found.</h1>
+          <p className="lead">The page you&rsquo;re looking for doesn&rsquo;t exist or has been moved.</p>
+          <Link className="btn" href="/">
+            Back to home
+          </Link>
         </div>
-      </div>
-    </Layout>
+      </section>
+    </SiteLayout>
   );
-};
-
-export default NotFound;
+}
